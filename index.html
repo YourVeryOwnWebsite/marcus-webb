@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Marcus Webb — Junior Data Analyst in Chicago. SQL, Python, dbt, Tableau, Statistics." />
+  <title>Marcus Webb · Junior Data Analyst</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- D3 (approved library — earns its place via radar chart and heatmap) -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       SITE WRAPPER
+  ============================================================ -->
+  <div class="page-wrapper">
+
+    <!-- HEADER SECTION START -->
+    <header class="card-header" role="banner">
+      <p class="label label--role">Junior Data Analyst · Chicago</p>
+      <h1 class="site-name">Marcus Webb</h1>
+      <p class="intro">
+        I turn messy data into clear decisions. Currently building skills across the modern
+        analytics stack — from raw SQL queries to dbt pipelines and Tableau dashboards — with
+        a statistics-first mindset that keeps me honest about what the numbers actually say.
+      </p>
+    </header>
+    <!-- HEADER SECTION END -->
+
+    <hr class="rule" />
+
+    <!-- SKILLS SECTION START -->
+    <section class="section section--skills" aria-labelledby="skills-heading">
+      <h2 class="section-title" id="skills-heading"><span class="label">skills</span></h2>
+      <div class="skills-layout">
+        <!-- Skills list (left) -->
+        <ul class="skills-list" role="list">
+          <li class="skill-item">
+            <span class="skill-name">SQL</span>
+            <span class="skill-bar-wrap" aria-hidden="true"><span class="skill-bar" style="--w:90%"></span></span>
+            <span class="skill-score">9/10</span>
+          </li>
+          <li class="skill-item">
+            <span class="skill-name">Python</span>
+            <span class="skill-bar-wrap" aria-hidden="true"><span class="skill-bar" style="--w:80%"></span></span>
+            <span class="skill-score">8/10</span>
+          </li>
+          <li class="skill-item">
+            <span class="skill-name">dbt</span>
+            <span class="skill-bar-wrap" aria-hidden="true"><span class="skill-bar" style="--w:70%"></span></span>
+            <span class="skill-score">7/10</span>
+          </li>
+          <li class="skill-item">
+            <span class="skill-name">Tableau</span>
+            <span class="skill-bar-wrap" aria-hidden="true"><span class="skill-bar" style="--w:80%"></span></span>
+            <span class="skill-score">8/10</span>
+          </li>
+          <li class="skill-item">
+            <span class="skill-name">Statistics</span>
+            <span class="skill-bar-wrap" aria-hidden="true"><span class="skill-bar" style="--w:60%"></span></span>
+            <span class="skill-score">6/10</span>
+          </li>
+        </ul>
+
+        <!-- Radar chart (right) -->
+        <figure class="radar-figure" aria-label="Skills radar chart">
+          <div id="radar-chart" role="img" aria-label="Radar chart showing skill levels: SQL 9, Python 8, dbt 7, Tableau 8, Statistics 6"></div>
+          <figcaption class="chart-caption label">skill radar</figcaption>
+        </figure>
+      </div>
+    </section>
+    <!-- SKILLS SECTION END -->
+
+    <hr class="rule" />
+
+    <!-- ACTIVITY SECTION START -->
+    <section class="section section--activity" aria-labelledby="activity-heading">
+      <h2 class="section-title" id="activity-heading"><span class="label">52-week activity</span></h2>
+      <figure class="heatmap-figure" aria-label="52-week activity heatmap">
+        <div id="heatmap" role="img" aria-label="52-week contribution heatmap showing coding activity over the past year"></div>
+        <div class="heatmap-legend" aria-hidden="true">
+          <span class="legend-label label">less</span>
+          <span class="legend-swatch" data-level="0"></span>
+          <span class="legend-swatch" data-level="1"></span>
+          <span class="legend-swatch" data-level="2"></span>
+          <span class="legend-swatch" data-level="3"></span>
+          <span class="legend-swatch" data-level="4"></span>
+          <span class="legend-label label">more</span>
+        </div>
+      </figure>
+    </section>
+    <!-- ACTIVITY SECTION END -->
+
+    <hr class="rule" />
+
+    <!-- LINKS SECTION START -->
+    <section class="section section--links" aria-labelledby="links-heading">
+      <h2 class="section-title" id="links-heading"><span class="label">links</span></h2>
+      <nav class="links-nav" aria-label="External profiles">
+        <a class="link-row" href="https://github.com/marcuswebb" target="_blank" rel="noopener noreferrer">
+          <span class="link-platform label">GitHub</span>
+          <span class="link-arrow" aria-hidden="true">→</span>
+          <span class="link-url">github.com/marcuswebb</span>
+        </a>
+        <a class="link-row" href="https://linkedin.com/in/marcuswebb" target="_blank" rel="noopener noreferrer">
+          <span class="link-platform label">LinkedIn</span>
+          <span class="link-arrow" aria-hidden="true">→</span>
+          <span class="link-url">linkedin.com/in/marcuswebb</span>
+        </a>
+      </nav>
+    </section>
+    <!-- LINKS SECTION END -->
+
+    <hr class="rule" />
+
+    <!-- FOOTER SECTION START -->
+    <footer class="card-footer" role="contentinfo">
+      <p class="footer-meta label">marcus webb · chicago, il · open to opportunities</p>
+      <p class="yvow-credit">Built with help from <a href="https://yourveryownweb.site" rel="noopener">YourVeryOwnWeb.site</a></p>
+    </footer>
+    <!-- FOOTER SECTION END -->
+
+  </div><!-- /page-wrapper -->
+
+  <!-- Scripts -->
+  <script src="assets/js/scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+/* ============================================================
+   CSS CUSTOM PROPERTIES — DESIGN SYSTEM PALETTE & TYPOGRAPHY
+   ============================================================ */
+:root {
+  --color-bg:        #fafafa;
+  --color-ink:       #18181b;
+  --color-accent:    #4f46e5;
+  --color-accent-lt: #eeeeff;
+  --color-rule:      #e4e4e7;
+  --color-muted:     #71717a;
+  --color-surface:   #ffffff;
+
+  /* Activity heatmap levels */
+  --heat-0: #ebebec;
+  --heat-1: #c4c2f5;
+  --heat-2: #9d9af0;
+  --heat-3: #7470e8;
+  --heat-4: #4f46e5;
+
+  /* Typography */
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Mono', 'Courier New', monospace;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  /* Spacing scale */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.75rem;
+  --space-xl:  2.5rem;
+
+  /* Card geometry */
+  --card-max:  700px;
+  --card-px:   clamp(1.25rem, 5vw, 2.5rem);
+  --card-py:   clamp(1.5rem, 5vw, 2.75rem);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-md);
+}
+
+ul, ol {
+  list-style: none;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: var(--color-muted);
+}
+
+/* ============================================================
+   PAGE WRAPPER — CENTERED CARD
+   ============================================================ */
+.page-wrapper {
+  width: 100%;
+  max-width: var(--card-max);
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: 4px;
+  padding: var(--card-py) var(--card-px);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 24px rgba(0,0,0,0.04);
+  align-self: flex-start;
+}
+
+/* ============================================================
+   HORIZONTAL RULE
+   ============================================================ */
+.rule {
+  border: none;
+  border-top: 1px solid var(--color-rule);
+  margin: var(--space-lg) 0;
+}
+
+/* ============================================================
+   HEADER / IDENTITY BLOCK
+   ============================================================ */
+.card-header {
+  padding-bottom: var(--space-sm);
+}
+
+.label--role {
+  margin-bottom: var(--space-sm);
+  display: block;
+}
+
+.site-name {
+  font-family: var(--font-mono);
+  font-size: clamp(1.85rem, 5vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  line-height: 1.15;
+  margin-bottom: var(--space-md);
+}
+
+.intro {
+  font-size: 0.95rem;
+  color: #3f3f46;
+  max-width: 58ch;
+  line-height: 1.8;
+}
+
+/* ============================================================
+   SECTION TITLES
+   ============================================================ */
+.section {
+  /* intentional — sections inherit block flow */
+}
+
+.section-title {
+  font-size: 0;  /* hide h2 visually — label child provides visible text */
+  margin-bottom: var(--space-md);
+}
+
+.section-title .label {
+  font-size: 0.72rem;
+  display: block;
+}
+
+/* ============================================================
+   SKILLS SECTION
+   ============================================================ */
+.skills-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  align-items: flex-start;
+}
+
+@media (min-width: 560px) {
+  .skills-layout {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+}
+
+/* Skills list */
+.skills-list {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.skill-item {
+  display: grid;
+  grid-template-columns: 6rem 1fr 2.5rem;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.skill-name {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  letter-spacing: 0.02em;
+}
+
+.skill-bar-wrap {
+  background: var(--heat-0);
+  border-radius: 2px;
+  height: 5px;
+  overflow: hidden;
+  position: relative;
+}
+
+.skill-bar {
+  display: block;
+  height: 100%;
+  width: var(--w, 0%);
+  background: var(--color-accent);
+  border-radius: 2px;
+  transform-origin: left center;
+  /* CSS-only entrance on first paint for print/static fallback */
+  animation: barGrow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes barGrow {
+  from { width: 0; }
+  to   { width: var(--w, 0%); }
+}
+
+.skill-score {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Radar figure */
+.radar-figure {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+#radar-chart {
+  /* D3 will size this via SVG viewBox */
+  width: clamp(160px, 38vw, 200px);
+  height: clamp(160px, 38vw, 200px);
+}
+
+#radar-chart svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.chart-caption {
+  margin-top: var(--space-xs);
+}
+
+/* ============================================================
+   ACTIVITY HEATMAP SECTION
+   ============================================================ */
+.heatmap-figure {
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  /* allow horizontal scroll on tiny screens */
+  -webkit-overflow-scrolling: touch;
+}
+
+#heatmap {
+  min-width: 0;
+}
+
+#heatmap svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Heatmap cells — styled via D3 data attributes */
+.heatmap-figure .heat-cell {
+  rx: 2px;
+  ry: 2px;
+  cursor: default;
+  transition: opacity 0.15s ease;
+}
+
+.heatmap-figure .heat-cell:hover {
+  opacity: 0.75;
+}
+
+/* Legend */
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: var(--space-xs);
+}
+
+.legend-label {
+  font-size: 0.65rem;
+  color: var(--color-muted);
+}
+
+.legend-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.legend-swatch[data-level="0"] { background: var(--heat-0); }
+.legend-swatch[data-level="1"] { background: var(--heat-1); }
+.legend-swatch[data-level="2"] { background: var(--heat-2); }
+.legend-swatch[data-level="3"] { background: var(--heat-3); }
+.legend-swatch[data-level="4"] { background: var(--heat-4); }
+
+/* ============================================================
+   LINKS SECTION
+   ============================================================ */
+.links-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.link-row {
+  display: grid;
+  grid-template-columns: 5rem 1.25rem 1fr;
+  align-items: baseline;
+  gap: var(--space-sm);
+  padding: 0.45rem 0.6rem;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.link-row:hover,
+.link-row:focus-visible {
+  background: var(--color-accent-lt);
+  border-color: var(--color-rule);
+}
+
+.link-platform {
+  color: var(--color-muted);
+}
+
+.link-arrow {
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  transition: transform 0.18s ease;
+  display: inline-block;
+}
+
+.link-row:hover .link-arrow {
+  transform: translateX(3px);
+}
+
+.link-url {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-accent);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+}
+
+.footer-meta {
+  color: var(--color-muted);
+}
+
+.yvow-credit {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  opacity: 0.7;
+}
+
+.yvow-credit a {
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.yvow-credit a:hover {
+  color: var(--color-accent);
+}
+
+/* ============================================================
+   TOOLTIP (D3 hover)
+   ============================================================ */
+.d3-tooltip {
+  position: fixed;
+  background: var(--color-ink);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 3px;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.d3-tooltip.visible {
+  opacity: 1;
+}
+
+/* ============================================================
+   RADAR CHART SVG STYLES
+   ============================================================ */
+.radar-grid-circle {
+  fill: none;
+  stroke: var(--color-rule);
+  stroke-width: 1;
+}
+
+.radar-grid-line {
+  stroke: var(--color-rule);
+  stroke-width: 1;
+}
+
+.radar-area {
+  fill: var(--color-accent);
+  fill-opacity: 0.18;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.radar-dot {
+  fill: var(--color-accent);
+}
+
+.radar-axis-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  fill: var(--color-muted);
+  letter-spacing: 0.05em;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* ============================================================
+   PRINT STYLES
+   ============================================================ */
+@media print {
+  body {
+    background: #fff;
+    padding: 0;
+  }
+
+  .page-wrapper {
+    border: none;
+    box-shadow: none;
+    max-width: 100%;
+    padding: 1cm;
+  }
+
+  .link-row:hover {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .d3-tooltip {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION — disable CSS animation
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .skill-bar {
+    animation: none;
+    width: var(--w, 0%);
+  }
+
+  .link-row,
+  .link-arrow,
+  .d3-tooltip {
+    transition: none;
+  }
+}
