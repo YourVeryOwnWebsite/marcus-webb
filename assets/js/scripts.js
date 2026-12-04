@@ -297,25 +297,40 @@
         .text(label);
     });
 
-    // ── Month labels ──────────────────────────────────────────────────────────
-    // Place a label roughly every 4 weeks
+    // ── Month labels with collision prevention ────────────────────────────────
     const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
                         'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    // Start 52 weeks ago and track month changes
     const today = new Date();
-    let monthPlacements = [];
+    let monthBoundaries = [];
     let lastMonth = -1;
 
+    // Collect all month boundary weeks
     for (let w = 0; w < 52; w++) {
       const d = new Date(today);
       d.setDate(d.getDate() - (51 - w) * 7);
       const m = d.getMonth();
       if (m !== lastMonth) {
-        monthPlacements.push({ week: w, label: monthNames[m] });
+        monthBoundaries.push({ week: w, month: m, label: monthNames[m] });
         lastMonth = m;
       }
     }
 
+    // Filter to prevent label collision (minimum 35px gap ≈ 3+ weeks)
+    const minPixelGap = 35;
+    const minWeekGap = Math.ceil(minPixelGap / step);
+    const monthPlacements = [];
+
+    if (monthBoundaries.length > 0) {
+      monthPlacements.push(monthBoundaries[0]);
+      for (let i = 1; i < monthBoundaries.length; i++) {
+        const prev = monthPlacements[monthPlacements.length - 1];
+        if (monthBoundaries[i].week - prev.week >= minWeekGap) {
+          monthPlacements.push(monthBoundaries[i]);
+        }
+      }
+    }
+
+    // Render filtered month labels
     monthPlacements.forEach(function (mp) {
       g.append('text')
         .attr('x', mp.week * step)
